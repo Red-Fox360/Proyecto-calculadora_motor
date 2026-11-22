@@ -13,7 +13,6 @@ const COS_PHI := 0.85
 const EF_MOTOR := 0.85
 const DESLIZAMIENTO := 0.04
 const TOLERANCIA_VOLTAJE := 0.05    # 5 % de diferencia aceptada con la placa
-
 enum Conexion { ESTRELLA, TRIANGULO }
 const INCOMPATIBLE := -1
 # ============================================================

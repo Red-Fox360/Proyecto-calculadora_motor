@@ -38,7 +38,7 @@ var Carga_kg:float
 var Velocidad_ms:float
 var Volt_est:float
 var Volt_tri:float
-var Par_pol:float
+var Par_pol:int
 var HP_motor:float
 #endregion
 #region / Variables de salida
@@ -70,10 +70,12 @@ var i_fase_a := 0.0                 # corriente por bobina en la conexión elegi
 
 func _on_botoncalculo_pressed() -> void:
 	errores = 0
+	lista_valores_1.clear()
+	limpiar_resultados()
 	var Current_selection = Selection_tab.current_tab
 	if Current_selection == 0:
 		Salida_texto.newline()
-		Salida_texto.add_text("///===///")
+		Salida_texto.add_text("/// Mostrando datos obtenidos ///")
 		Salida_texto.newline()
 		for i in Verificar_caso_1:
 			var valor:String = Verificar_caso_1[i].text.strip_edges()
@@ -83,11 +85,14 @@ func _on_botoncalculo_pressed() -> void:
 			elif !valor.is_valid_float():
 				Salida_texto.add_text("Error /// %s : Valor no numérico : (%s)\n" % [i, valor])
 				errores += 1
+			elif i == "Par de polos" and !valor.is_valid_int():
+				Salida_texto.add_text("Error /// %s debe ser un numero entero: %s\n" % [i, valor])
+				errores += 1
 			else:
 				lista_valores_1.append([i, valor.to_float()])
 				Salida_texto.add_text("%s : %s\n" % [i, valor.to_float()])
 		if errores == 0:
-			Salida_texto.add_text(" /// Datos no validos: %d" % errores)
+			Salida_texto.add_text(" /// Datos con errores: %d" % errores)
 			errores = 0
 			Asignar_valores()
 	else:
@@ -144,7 +149,7 @@ func Nombre_conexion(conexion):
 	return "Estrella" if conexion == Conexion.Estrella else "Triángulo"
 
 func _calcular_electrico(p_salida_w: float, v_linea: float, frecuencia: float,
-		pares_polos: int) -> void:
+		pares_polos) -> void:
 	var i_linea = (p_salida_w / EF_MOTOR) / (sqrt(3) * v_linea * COS_PHI)
 	i_linea_a = i_linea
 	v_fase_estrella_v = v_linea / sqrt(3)
@@ -156,19 +161,6 @@ func _calcular_electrico(p_salida_w: float, v_linea: float, frecuencia: float,
 	rpm_real = rpm_sinc * (1.0 - DESLIZAMIENTO)
 	torque_nm = p_salida_w / (rpm_real * TAU / 60.0)
 
-func Caso_1(v_linea:float, frec:float, v_ms:float, hp:float, v_tri:float, v_est:float, pp:float):
-	var conex = Conexion_red(v_linea, v_tri, v_est)
-	if conex == INCOMPATIBLE:
-		Salida_texto.newline()
-		Salida_texto.add_text("Error /// Los valores de voltaje del motor no son compatibles con la red")
-	vel_deseada_ms = v_ms
-	p_necesaria_w = Calulo_potencia_w(Carga_kg, v_ms)
-	p_necesaria_hp = p_necesaria_w / HP_A_W
-	p_motor_w = hp * HP_A_W
-	cumple = p_necesaria_w <= p_motor_w
-	v_max_ms = velocidad_maxima_ms(p_motor_w, Carga_kg)
-	conexion_texto = Nombre_conexion(conex)
-
 func Conexion_red(v_linea, v_tri, v_est):
 	if absf(v_linea - v_tri) / v_tri <= TOLERANCIA_VOLTAJE:
 		return Conexion.Triangulo
@@ -176,8 +168,64 @@ func Conexion_red(v_linea, v_tri, v_est):
 		return Conexion.Estrella
 	return INCOMPATIBLE
 
+func Mostrar_resultados():
+	Salida_texto.newline()
+	Salida_texto.add_text("/// Calculo finalizado, mostrando resultados ///")
+	Salida_texto.newline()
+	Salida_texto.add_text("Calculo ok: %s" % calculo_ok)
+	Salida_texto.newline()
+	Salida_texto.add_text("Velocidad ms deseada: %.2f" % vel_deseada_ms)
+	Salida_texto.newline()
+	Salida_texto.add_text("Velocidad ms maxima: %.2f" % v_max_ms)
+	if vel_deseada_ms <= v_max_ms:
+		Salida_texto.newline()
+		Salida_texto.add_text("Cumple requisito de velocidad: %s" % true)
+	else:
+		Salida_texto.newline()
+		Salida_texto.add_text("Cumple requisito de velocidad: %s" % false)
+	Salida_texto.newline()
+	Salida_texto.add_text("Potencia necesaria (W): %.2f" % p_necesaria_w)
+	Salida_texto.newline()
+	Salida_texto.add_text("Potencia necesaria (HP): %.2f" % p_necesaria_hp)
+	Salida_texto.newline()
+	Salida_texto.add_text("Cumple requisito de potencia: %s" % cumple)
+	Salida_texto.newline()
+	Salida_texto.add_text("Tipo de conexion recomendada: %s" % conexion_texto)
+	Salida_texto.newline()
+	Salida_texto.add_text("Voltaje: %.2f (V)" % v_fase_v)
+	Salida_texto.newline()
+	Salida_texto.add_text("Corriente: %.2f (A)" % i_fase_a)
+
+func Caso_1(v_linea:float, frec:float, v_ms:float, hp:float, v_tri:float, v_est:float, pp:float):
+	var conex = Conexion_red(v_linea, v_tri, v_est)
+	if conex == INCOMPATIBLE:
+		Salida_texto.newline()
+		Salida_texto.add_text("Error /// Los valores de voltaje del motor no son compatibles con la red")
+		return
+	vel_deseada_ms = v_ms
+	p_necesaria_w = Calulo_potencia_w(Carga_kg, v_ms)
+	p_necesaria_hp = p_necesaria_w / HP_A_W
+	p_motor_w = hp * HP_A_W
+	cumple = p_necesaria_w <= p_motor_w
+	v_max_ms = velocidad_maxima_ms(p_motor_w, Carga_kg)
+	conexion_texto = Nombre_conexion(conex)
+	_calcular_electrico(p_motor_w,v_linea, frec, pp)
+	if conex == Conexion.Estrella:
+		v_fase_v = v_fase_estrella_v
+		i_fase_a = i_fase_estrella_a
+	else:
+		v_fase_v = v_fase_triangulo_v
+		i_fase_a = i_fase_triangulo_a
+	calculo_ok = true
+	Mostrar_resultados()
+
 func _on_boton_limpiar_datos_pressed() -> void:
-	pass # Replace with function body.
+	Carga.clear()
+	Velocidad.clear()
+	Voltaje_estrella.clear()
+	Voltaje_triangulo.clear()
+	Par_polos.clear()
+	HP.clear()
 
 func _on_botonlimpiar_salida_pressed() -> void:
 	Salida_texto.clear()

@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://tdnn5tb2sn0j"]
 
 [ext_resource type="Script" uid="uid://gfpy8ijba6fj" path="res://motor_trifasico.gd" id="1_xxd2h"]
-[ext_resource type="Script" uid="uid://beyq1d5ltqrvn" path="res://calculadora.gd" id="2_c4hpf"]
 
-[node name="Motor-trifasico" type="Control" unique_id=1614836647 node_paths=PackedStringArray("Salida_texto", "Selection_tab", "Carga", "Velocidad", "Voltaje_estrella", "Voltaje_triangulo", "Par_polos", "HP")]
+[node name="Motor-trifasico" type="Control" unique_id=1614836647 node_paths=PackedStringArray("Salida_texto", "Selection_tab", "C1_Carga", "C1_Velocidad", "C1_Voltaje_estrella", "C1_Voltaje_triangulo", "C1_Par_polos", "C1_HP", "C2_Carga_kg", "C2_Velocidad", "C2_Par_polos")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,15 +14,15 @@ size_flags_vertical = 3
 script = ExtResource("1_xxd2h")
 Salida_texto = NodePath("output-panel/RichTextLabel")
 Selection_tab = NodePath("TabContainer")
-Carga = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Carga/VBoxContainer/HBoxContainer/Valores-carga/Kg")
-Velocidad = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Carga/VBoxContainer/HBoxContainer/Valores-carga/Velocidad")
-Voltaje_estrella = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor/Voltaje-estrella")
-Voltaje_triangulo = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor/Voltaje-triangulo")
-Par_polos = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor/Par-de-polos")
-HP = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor/HP-motor")
-
-[node name="Calculadora" type="Node" parent="." unique_id=378350077]
-script = ExtResource("2_c4hpf")
+C1_Carga = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Carga/VBoxContainer/HBoxContainer/Valores-carga/C1_Kg")
+C1_Velocidad = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Carga/VBoxContainer/HBoxContainer/Valores-carga/C1_Velocidad")
+C1_Voltaje_estrella = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor/C1_Voltaje-estrella")
+C1_Voltaje_triangulo = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor/C1_Voltaje-triangulo")
+C1_Par_polos = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor/C1_Par-de-polos")
+C1_HP = NodePath("TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor/HP-motor")
+C2_Carga_kg = NodePath("TabContainer/Calcular motor/PanelContainer/VBoxContainer/Carga/VBoxContainer/HBoxContainer/Values/C2_Carga")
+C2_Velocidad = NodePath("TabContainer/Calcular motor/PanelContainer/VBoxContainer/Carga/VBoxContainer/HBoxContainer/Values/C2_Velocidad")
+C2_Par_polos = NodePath("TabContainer/Calcular motor/PanelContainer/VBoxContainer/Opciones/VBoxContainer/HBoxContainer/Valores/C2_Par_polos")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=455429002]
 layout_mode = 1
@@ -99,14 +98,14 @@ layout_mode = 2
 [node name="Valores-carga" type="VBoxContainer" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Carga/VBoxContainer/HBoxContainer" unique_id=500241152]
 layout_mode = 2
 
-[node name="Kg" type="LineEdit" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Carga/VBoxContainer/HBoxContainer/Valores-carga" unique_id=353465165]
+[node name="C1_Kg" type="LineEdit" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Carga/VBoxContainer/HBoxContainer/Valores-carga" unique_id=353465165]
 layout_mode = 2
 placeholder_text = "Kg"
 alignment = 1
 
-[node name="Velocidad" type="LineEdit" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Carga/VBoxContainer/HBoxContainer/Valores-carga" unique_id=666144020]
+[node name="C1_Velocidad" type="LineEdit" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Carga/VBoxContainer/HBoxContainer/Valores-carga" unique_id=666144020]
 layout_mode = 2
-placeholder_text = "ms"
+placeholder_text = "m/s"
 alignment = 1
 
 [node name="Fuente" type="PanelContainer" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer" unique_id=1518398301]
@@ -201,17 +200,17 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 1
 
-[node name="Voltaje-estrella" type="LineEdit" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor" unique_id=342155400]
+[node name="C1_Voltaje-estrella" type="LineEdit" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor" unique_id=342155400]
 layout_mode = 2
 placeholder_text = "V"
 alignment = 1
 
-[node name="Voltaje-triangulo" type="LineEdit" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor" unique_id=1289746421]
+[node name="C1_Voltaje-triangulo" type="LineEdit" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor" unique_id=1289746421]
 layout_mode = 2
 placeholder_text = "V"
 alignment = 1
 
-[node name="Par-de-polos" type="LineEdit" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor" unique_id=183306446]
+[node name="C1_Par-de-polos" type="LineEdit" parent="TabContainer/Verificar motor/PanelContainer/HBoxContainer/Motor/VBoxContainer/HBoxContainer/Valores-motor" unique_id=183306446]
 layout_mode = 2
 placeholder_text = "P.P"
 alignment = 1
@@ -241,6 +240,7 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="HBoxContainer" parent="TabContainer/Calcular motor/PanelContainer" unique_id=1873730155]
 layout_mode = 2
+theme_override_constants/separation = 18
 
 [node name="Carga" type="PanelContainer" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer" unique_id=219336785]
 layout_mode = 2
@@ -271,11 +271,6 @@ layout_mode = 2
 text = "Velocidad:"
 horizontal_alignment = 1
 
-[node name="Label3" type="Label" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Carga/VBoxContainer/HBoxContainer/Labels" unique_id=279230727]
-layout_mode = 2
-text = "Poleas:"
-horizontal_alignment = 1
-
 [node name="VSeparator" type="VSeparator" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Carga/VBoxContainer/HBoxContainer" unique_id=122793765]
 layout_mode = 2
 
@@ -283,17 +278,12 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 5
 
-[node name="Carga" type="LineEdit" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Carga/VBoxContainer/HBoxContainer/Values" unique_id=313137653]
+[node name="C2_Carga" type="LineEdit" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Carga/VBoxContainer/HBoxContainer/Values" unique_id=313137653]
 layout_mode = 2
 placeholder_text = "Kg"
 alignment = 1
 
-[node name="Velocidad" type="LineEdit" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Carga/VBoxContainer/HBoxContainer/Values" unique_id=725268723]
-layout_mode = 2
-placeholder_text = "ms"
-alignment = 1
-
-[node name="Poleas" type="LineEdit" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Carga/VBoxContainer/HBoxContainer/Values" unique_id=1040488800]
+[node name="C2_Velocidad" type="LineEdit" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Carga/VBoxContainer/HBoxContainer/Values" unique_id=725268723]
 layout_mode = 2
 placeholder_text = "ms"
 alignment = 1
@@ -327,45 +317,57 @@ layout_mode = 2
 text = "Frecuencia: "
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Fuente/VBoxContainer/HBoxContainer/Labels" unique_id=1474382765]
-layout_mode = 2
-text = "Par Polos: "
-horizontal_alignment = 1
-
-[node name="Label4" type="Label" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Fuente/VBoxContainer/HBoxContainer/Labels" unique_id=417446320]
-layout_mode = 2
-text = "Conexion: "
-horizontal_alignment = 1
-
 [node name="VSeparator" type="VSeparator" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Fuente/VBoxContainer/HBoxContainer" unique_id=1189558125]
 layout_mode = 2
 
 [node name="Value" type="VBoxContainer" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Fuente/VBoxContainer/HBoxContainer" unique_id=122155022]
 layout_mode = 2
+theme_override_constants/separation = 11
 
-[node name="LineEdit" type="LineEdit" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Fuente/VBoxContainer/HBoxContainer/Value" unique_id=341589302]
+[node name="LineEdit" type="Label" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Fuente/VBoxContainer/HBoxContainer/Value" unique_id=1185089687]
 layout_mode = 2
-placeholder_text = "V"
-alignment = 1
+text = "380 V"
+horizontal_alignment = 1
 
-[node name="LineEdit3" type="LineEdit" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Fuente/VBoxContainer/HBoxContainer/Value" unique_id=445613344]
+[node name="LineEdit3" type="Label" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Fuente/VBoxContainer/HBoxContainer/Value" unique_id=226691447]
 layout_mode = 2
-placeholder_text = "Hz"
-alignment = 1
+text = "50 Hz"
+horizontal_alignment = 1
 
-[node name="LineEdit2" type="LineEdit" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Fuente/VBoxContainer/HBoxContainer/Value" unique_id=282202773]
+[node name="Opciones" type="PanelContainer" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer" unique_id=382798857]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Opciones" unique_id=1373093907]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Opciones/VBoxContainer" unique_id=1610067428]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Opciones"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Opciones/VBoxContainer" unique_id=1854357968]
+layout_mode = 2
+
+[node name="Labels" type="VBoxContainer" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Opciones/VBoxContainer/HBoxContainer" unique_id=673440905]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label2" type="Label" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Opciones/VBoxContainer/HBoxContainer/Labels" unique_id=912359045]
+layout_mode = 2
+text = "Par Polos: "
+horizontal_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Opciones/VBoxContainer/HBoxContainer" unique_id=1618305194]
+layout_mode = 2
+
+[node name="Valores" type="VBoxContainer" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Opciones/VBoxContainer/HBoxContainer" unique_id=1288513952]
+layout_mode = 2
+
+[node name="C2_Par_polos" type="LineEdit" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Opciones/VBoxContainer/HBoxContainer/Valores" unique_id=1664389748]
 layout_mode = 2
 placeholder_text = "P.P"
 alignment = 1
-
-[node name="OptionButton" type="OptionButton" parent="TabContainer/Calcular motor/PanelContainer/VBoxContainer/Fuente/VBoxContainer/HBoxContainer/Value" unique_id=1522236568]
-layout_mode = 2
-selected = 0
-item_count = 2
-popup/item_0/text = "Estrella"
-popup/item_0/id = 0
-popup/item_1/text = "Triangulo"
-popup/item_1/id = 1
 
 [node name="Button-panel" type="PanelContainer" parent="." unique_id=1438813138]
 layout_mode = 1
@@ -375,9 +377,9 @@ anchor_top = 0.055000003
 anchor_right = 0.68100005
 anchor_bottom = 0.39900002
 offset_left = 146.52597
-offset_top = 15.839998
+offset_top = 2.8399982
 offset_right = 146.8858
-offset_bottom = -13.28801
+offset_bottom = 8.71199
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Button-panel" unique_id=763418986]
 layout_mode = 2
@@ -408,6 +410,13 @@ text = "Limpiar
 salida"
 icon_alignment = 1
 
+[node name="Button-copy" type="PanelContainer" parent="Button-panel/VBoxContainer" unique_id=44766197]
+layout_mode = 2
+
+[node name="Button-copy" type="Button" parent="Button-panel/VBoxContainer/Button-copy" unique_id=232237357]
+layout_mode = 2
+text = "Copiar salida"
+
 [node name="output-panel" type="PanelContainer" parent="." unique_id=1538158281]
 layout_mode = 1
 anchors_preset = -1
@@ -422,11 +431,16 @@ offset_bottom = -23.29602
 
 [node name="RichTextLabel" type="RichTextLabel" parent="output-panel" unique_id=1647538096]
 layout_mode = 2
+focus_mode = 2
 bbcode_enabled = true
-text = "hola usuario"
+text = "/// hola usuario, bien venido
+Advertencia /// para numero decimales se usa 0.5 y no 0,5"
 scroll_following = true
 scroll_following_visible_characters = true
+context_menu_enabled = true
+selection_enabled = true
 
 [connection signal="pressed" from="Button-panel/VBoxContainer/PanelContainer/boton-calculo" to="." method="_on_botoncalculo_pressed"]
 [connection signal="pressed" from="Button-panel/VBoxContainer/PanelContainer2/boton-Limpiar_datos" to="." method="_on_boton_limpiar_datos_pressed"]
 [connection signal="pressed" from="Button-panel/VBoxContainer/PanelContainer3/boton-limpiar_salida" to="." method="_on_botonlimpiar_salida_pressed"]
+[connection signal="pressed" from="Button-panel/VBoxContainer/Button-copy/Button-copy" to="." method="_on_buttoncopy_pressed"]

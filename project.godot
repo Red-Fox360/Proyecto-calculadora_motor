@@ -10,10 +10,11 @@ config_version=5
 
 [application]
 
-config/name="Motores-electricos"
+config/name="Caclculadora-de-motor_trifasico"
+config/version="Version_1.0"
 run/main_scene="uid://tdnn5tb2sn0j"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://ifw6wgepi6rk"
 
 [display]
 
